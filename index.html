@@ -3265,8 +3265,8 @@ function loveTaste(c, n, mode) {
       '겉으로 보이는 스타일부터, 결론 직전까지만 먼저 보여 드리겠습니다.'];
   addPara(intro);
 
-  /* ① 겉으로 보이는 연애 스타일 */
-  addSub(CH_Q.style);
+  /* ① 겉으로 보이는 연애 스타일 — 연애·결혼 편은 장 제목이 이미 이 질문입니다 */
+  if (mode !== 'love') addSub(CH_Q.style);
   addPara(ex.surface);
   add('<p><b class="key">' + ex.difficulty + '</b></p>', ex.difficulty);
 
