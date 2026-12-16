@@ -2413,7 +2413,7 @@ function lovePaywallHTML(lockedText) {
     + '<h3 class="pwttl">' + cfg.title + '</h3>'
     + '<div class="pwprice"><b>' + cfg.price + '</b><span>원</span><em>한 번 결제로 계속 열람</em></div>'
     + '<ul class="pwlist">' + cfg.includes.map(x => '<li>' + x + '</li>').join('') + '</ul>'
-    + '<button type="button" class="pwbuy" data-act="buy-love">' + cfg.priceText + ' 결제하고 전체 보기</button>'
+    + '<button type="button" class="pwbuy no-print" data-act="buy-love">' + cfg.priceText + ' 결제하고 전체 보기</button>'
     + '<button type="button" class="pwprev no-print" data-act="toggle-love-lock">작성자 미리보기 (잠금 해제)</button>'
     + '<p class="pwnote no-print">이 기기에서만 열립니다 · 결제 문의는 청랑에게</p>'
     + '</div></div>';
@@ -2684,7 +2684,7 @@ function buildReport(c, name, mode) {
   addPara(['여기서부터는 이 사주의 연애만 따로 보겠습니다.', 'CHAPTER 6은 조금 솔직합니다.', '겉으로 보이는 스타일까지는 그냥 보여 드리겠습니다.']);
   addSub(CH_Q.style);
   addPara(ex.surface);
-  addPara([star(ex.difficulty)]);
+  add('<p><b class="key">' + ex.difficulty + '</b></p>', ex.difficulty);
 
   {
     /* 잠금 구간 — 990원 결제 뒤에 열립니다 */
@@ -2800,7 +2800,7 @@ function buildReport(c, name, mode) {
     '사주 ' + fourHan + ' (' + fourKo + ')',
     '일간 ' + stem.ko + '(' + STEMS[c.pillars.day.s] + ') · ' + st.name + ' · ' + gyeok.name + ' · 용신 ' + EL_KO[c.yong],
     '',
-    op.text.filter(x => x && x.trim()).join('\n\n'),
+    op.text.filter(x => x && x.trim()).join('\n\n').replace(/<[^>]+>/g, ''),
   ].join('\n');
 
   return { html, copyText, open, gyeok, topEl, lowEl };
@@ -2852,7 +2852,7 @@ function buildLoveReport(c, name) {
   addChap('연애', '타고난 연애 스타일', CH_Q.style);
   addPara(['이 편은 연애와 결혼만 봅니다. 사주 용어는 필요한 만큼만 꺼내겠습니다.']);
   addPara(ex.surface);
-  addPara([star(ex.difficulty)]);
+  add('<p><b class="key">' + ex.difficulty + '</b></p>', ex.difficulty);
   addPara(['여기까지가 겉으로 보이는 모습입니다.', '속마음과 배우자상, 실제 대사, 결혼이 열리는 시기는 아래에서 이어집니다.'], 'soft');
 
   {
@@ -2926,7 +2926,8 @@ function buildLoveReport(c, name) {
   const fourHan = order.map(([k]) => c.pillars[k] ? giHan(c.pillars[k].s, c.pillars[k].b) : '?').join(' ');
   return {
     html: out.html.join(''),
-    copyText: ['청랑 AI 사주 · 연애·결혼 편', n + ' · ' + jul, '사주 ' + fourHan, '', out.text.filter(x => x && x.trim()).join('\n\n')].join('\n'),
+    copyText: ['청랑 AI 사주 · 연애·결혼 편', n + ' · ' + jul, '사주 ' + fourHan, '',
+      out.text.filter(x => x && x.trim()).join('\n\n').replace(/<[^>]+>/g, '')].join('\n'),
   };
 }
 
