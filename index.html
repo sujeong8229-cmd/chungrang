@@ -351,6 +351,92 @@ input[type=text]:focus,select:focus{outline:2px solid var(--sky); outline-offset
 @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 
 /* ==========================================================================
+   990원 유료 잠금(Paywall) — 연애·결혼 상세 본문
+   청록 · 한지 톤. 잠긴 본문은 은은하게 블러, 그 위에 카드가 앉습니다.
+   ========================================================================== */
+.paywall{position:relative; margin:20px 0 4px}
+.pwblur{
+  font-size:14.5px; line-height:1.95; color:var(--ink-2); padding:2px 6px 26px;
+  filter:blur(4.5px); opacity:.5;
+  user-select:none; -webkit-user-select:none; pointer-events:none;
+  max-height:132px; overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 52%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 52%,transparent 100%);
+}
+.pwblur div{margin-bottom:7px}
+.pwcard{
+  position:relative; margin-top:-40px; padding:24px 20px 18px; border-radius:20px;
+  border:1px solid var(--jade); box-shadow:0 2px 8px rgba(29,119,116,.07), 0 22px 54px rgba(29,119,116,.14);
+  text-align:center; overflow:hidden;
+  background-image:
+    linear-gradient(90deg, rgba(29,119,116,.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(29,119,116,.04) 1px, transparent 1px),
+    radial-gradient(120% 90% at 88% -12%, rgba(185,220,232,.55), transparent 62%),
+    linear-gradient(162deg, #FDFEFB 0%, #F7FAF4 44%, #E9F2EA 100%);
+  background-size:20px 20px, 20px 20px, auto, auto;
+}
+.pwcard .pwkick{font-size:10.5px; letter-spacing:.24em; color:var(--jade-d); font-weight:700; font-family:var(--sans)}
+.pwcard .pwttl{font-family:var(--serif); font-size:20px; color:var(--teal-d); margin:7px 0 2px; letter-spacing:.02em}
+.pwprice{display:flex; align-items:baseline; justify-content:center; gap:3px; margin:0 0 12px; flex-wrap:wrap}
+.pwprice b{font-family:var(--serif); font-size:36px; line-height:1.1; color:var(--teal); font-variant-numeric:tabular-nums}
+.pwprice span{font-size:14px; color:var(--teal-d); font-weight:600}
+.pwprice em{font-style:normal; font-size:11.5px; color:var(--ink-3); margin-left:6px}
+.pwlist{list-style:none; margin:0 auto 16px; padding:0; display:grid; gap:5px; max-width:330px; text-align:left}
+.pwlist li{position:relative; padding-left:18px; font-size:13.5px; color:var(--ink-2); line-height:1.6}
+.pwlist li::before{
+  content:""; position:absolute; left:4px; top:.62em; width:6px; height:6px;
+  border-radius:1px; background:var(--jade-d); transform:rotate(45deg);
+}
+.pwbuy{
+  appearance:none; display:block; width:100%; max-width:360px; margin:0 auto;
+  border:1px solid var(--teal); background:var(--teal); color:#fff;
+  font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:.01em;
+  padding:13px 16px; border-radius:12px; cursor:pointer;
+  box-shadow:0 8px 20px rgba(29,119,116,.18); transition:.15s;
+}
+.pwbuy:hover{background:var(--teal-d); border-color:var(--teal-d)}
+.pwprev{
+  appearance:none; display:block; width:100%; max-width:360px; margin:8px auto 0;
+  border:1px dashed var(--jade); background:rgba(255,255,255,.55); color:var(--teal-d);
+  font-family:var(--sans); font-size:12.5px; padding:9px 12px; border-radius:10px; cursor:pointer; transition:.15s;
+}
+.pwprev:hover{background:var(--jade-w)}
+.pwnote{font-size:11px; color:var(--ink-3); margin:10px 0 0}
+.pwopenbar{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  margin:0 0 14px; padding:8px 12px; border:1px dashed var(--jade-d); border-radius:10px;
+  background:var(--jade-w); font-size:12px; color:var(--teal-d);
+}
+.pwopenbar button{
+  appearance:none; border:1px solid var(--jade-d); background:var(--paper); color:var(--teal-d);
+  font-family:var(--sans); font-size:11.5px; padding:4px 10px; border-radius:999px; cursor:pointer;
+}
+.pwopenbar button:hover{background:var(--paper); color:var(--teal)}
+
+/* 결제 안내 모달 */
+.pwoverlay{
+  position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:18px;
+  background:rgba(41,58,57,.42); backdrop-filter:blur(3px);
+}
+.pwbox{
+  width:100%; max-width:400px; text-align:center; padding:22px 20px 18px;
+  background:var(--paper); border:1px solid var(--jade); border-radius:20px; box-shadow:var(--sh-2);
+}
+.pwbox .pwkick{font-size:10.5px; letter-spacing:.24em; color:var(--jade-d); font-weight:700}
+.pwbox h3{font-size:18px; color:var(--teal-d); margin:7px 0 10px}
+.pwbox p{font-size:13.5px; color:var(--ink-2); margin:0 0 7px}
+.pwbox .prow{display:flex; gap:8px; justify-content:center; margin-top:16px; flex-wrap:wrap}
+
+@media (max-width:720px){
+  .pwcard{padding:20px 16px 16px; border-radius:18px}
+  .pwprice b{font-size:32px}
+}
+@media print{
+  .paywall .pwblur{display:none}
+  .pwcard{box-shadow:none; background:#fff !important; margin-top:0}
+}
+
+/* ==========================================================================
    리포트 본문 (text.js가 만드는 문장부) — 위 토큰에 맞춰 다시 정의
    ========================================================================== */
 .rpt{font-size:15.5px; line-height:1.95; color:var(--ink-2)}
@@ -2282,6 +2368,74 @@ function adviceBox(title, arr) {
 }
 function proverbBox(lines) { const a = Array.isArray(lines) ? lines : [lines]; return '<p class="proverb">' + a.join('<br>') + '</p>'; }
 
+/* ===== 990원 유료 잠금(Paywall) =========================================
+   연애·결혼 상세 본문은 무료 맛보기 뒤에서 잠깁니다.
+   결제 링크가 정해지면 paymentUrl 한 줄만 채우면 됩니다.                      */
+const PAYWALL_CONFIG = {
+  price: 990,
+  priceText: '990원',
+  title: '연애 · 결혼 상세 풀이',
+  /* 토스페이먼츠·포트원 결제 페이지나 포스타입 상품 주소를 여기에 한 줄로 넣습니다. */
+  paymentUrl: '',
+  storageKey: 'cn.love.unlock',
+  includes: [
+    '오프닝 비유 완결',
+    '이상형과 배우자상',
+    '실제 연애 대사',
+    '결혼이 열리는 시기',
+  ],
+};
+
+function loveUnlocked() {
+  try { return localStorage.getItem(PAYWALL_CONFIG.storageKey) === '1'; } catch (e) { return false; }
+}
+function setLoveUnlocked(on) {
+  try {
+    if (on) localStorage.setItem(PAYWALL_CONFIG.storageKey, '1');
+    else localStorage.removeItem(PAYWALL_CONFIG.storageKey);
+  } catch (e) { }
+}
+
+/* 잠긴 본문에서 흐릿하게 비치는 미리보기 줄 — 문장을 잘라 두어 전문은 드러나지 않습니다 */
+function pwTeaserLines(text) {
+  const lines = String(text || '').split('\n').map(x => x.trim())
+    .filter(x => x && x.charAt(0) !== '[' && !/^Q\./.test(x) && !/^[+\-−]/.test(x));
+  return lines.slice(0, 4).map(x => x.length > 38 ? x.slice(0, 38) + '…' : x);
+}
+
+function lovePaywallHTML(lockedText) {
+  const cfg = PAYWALL_CONFIG;
+  const teaser = pwTeaserLines(lockedText);
+  return '<div class="paywall" id="love-paywall">'
+    + '<div class="pwblur" aria-hidden="true">' + teaser.map(x => '<div>' + esc(x) + '</div>').join('') + '</div>'
+    + '<div class="pwcard">'
+    + '<div class="pwkick">靑龍 프리미엄 · 緣</div>'
+    + '<h3 class="pwttl">' + cfg.title + '</h3>'
+    + '<div class="pwprice"><b>' + cfg.price + '</b><span>원</span><em>한 번 결제로 계속 열람</em></div>'
+    + '<ul class="pwlist">' + cfg.includes.map(x => '<li>' + x + '</li>').join('') + '</ul>'
+    + '<button type="button" class="pwbuy" data-act="buy-love">' + cfg.priceText + ' 결제하고 전체 보기</button>'
+    + '<button type="button" class="pwprev no-print" data-act="toggle-love-lock">작성자 미리보기 (잠금 해제)</button>'
+    + '<p class="pwnote no-print">이 기기에서만 열립니다 · 결제 문의는 청랑에게</p>'
+    + '</div></div>';
+}
+
+function lovePaywallText() {
+  const cfg = PAYWALL_CONFIG;
+  return '[' + cfg.title + ' · ' + cfg.priceText + ']\n'
+    + '여기서부터는 유료 구간입니다 — ' + cfg.includes.join(' · ') + '.\n'
+    + '청랑 사이트에서 「' + cfg.priceText + ' 결제하고 전체 보기」를 누르면 이어서 읽으실 수 있습니다.';
+}
+
+/* 잠금 상태에 따라 본문 또는 잠금 카드를 돌려줍니다 */
+function paywallSection(lockedHTML, lockedText) {
+  if (loveUnlocked()) {
+    const bar = '<div class="pwopenbar no-print"><span>작성자 미리보기로 전체 열람 중입니다</span>'
+      + '<button type="button" data-act="toggle-love-lock">다시 잠그기</button></div>';
+    return { html: '<div id="love-paywall">' + bar + lockedHTML + '</div>', text: lockedText };
+  }
+  return { html: lovePaywallHTML(lockedText), text: lovePaywallText() };
+}
+
 /* 연도 묶기 — 포스타입 '2034 35년' 표기 */
 function yearSpan(ys) {
   if (!ys.length) return '';
@@ -2525,46 +2679,54 @@ function buildReport(c, name, mode) {
   addPara(MONEY_RULE);
   addPara(PROUD);
 
-  /* ---------- CHAPTER 6 ---------- */
+  /* ---------- CHAPTER 6 — 무료 맛보기 + 990원 유료 잠금 ---------- */
   addChap('CHAPTER 6', '연애운과 배우자운', CH_Q.c6);
-  addPara(['여기서부터는 이 사주의 연애만 따로 보겠습니다.', 'CHAPTER 6은 조금 솔직합니다.']);
-  addPara([RESOLVE_LEAD].concat(openR.lead, openR.body), 'soft');
-  add(proverbBox(openR.close), openR.close);
-
-  addPara(MARRIAGE_OHANG);
-
+  addPara(['여기서부터는 이 사주의 연애만 따로 보겠습니다.', 'CHAPTER 6은 조금 솔직합니다.', '겉으로 보이는 스타일까지는 그냥 보여 드리겠습니다.']);
   addSub(CH_Q.style);
   addPara(ex.surface);
-  addPara(fillN(stem.love.style, n));
   addPara([star(ex.difficulty)]);
-  addPara(fillN(stem.love.why, n), 'soft');
 
-  addSub(CH_Q.pull);
-  addPara(ex.pull);
-  addPara(fillN(stem.love.spouse, n));
+  {
+    /* 잠금 구간 — 990원 결제 뒤에 열립니다 */
+    const lk = [];
+    const ladd = (h, t) => { if (h !== undefined) lk.push({ h, t }); };
+    const lpara = (lines, cls) => ladd(para(lines, cls), lines.join('\n'));
+    const lsub = q => ladd(qhead(q), '\nQ. ' + q);
 
-  addSub(CH_Q.say);
-  addPara([DIALOG_INTRO], 'soft');
-  add(linesBox(ex.lines), ex.lines.join('\n'));
+    lpara(fillN(stem.love.why, n), 'soft');
+    lpara([RESOLVE_LEAD].concat(openR.lead, openR.body), 'soft');
+    ladd(proverbBox(openR.close), openR.close);
+    lpara(MARRIAGE_OHANG);
 
-  addSub(CH_Q.with);
-  add(prosCons(one(PROS_TITLE, n), one(CONS_TITLE, n), fillN(ex.pros, n), fillN(ex.cons, n)),
-    '[' + one(PROS_TITLE, n) + ']\n' + fillN(ex.pros, n).map(x => '+ ' + x).join('\n')
-    + '\n[' + one(CONS_TITLE, n) + ']\n' + fillN(ex.cons, n).map(x => '− ' + x).join('\n'));
+    lsub(CH_Q.pull);
+    lpara(ex.pull);
+    lpara(fillN(stem.love.spouse, n));
 
-  addSub(CH_Q.marry);
-  const mYears = marriageYears(c, 2027, 2036);
-  const spouseName = c.input.gender === 'f' ? '관성' : '재성';
-  addPara(['결혼과 인연은 ' + spouseName + '이 들어오는 해에 움직입니다.',
-    (mYears.length ? '시기는 ' + yearSpan(mYears.slice(0, 3)) + '입니다.' : '앞으로 몇 해는 스스로를 세우는 쪽이 먼저입니다.')]
-    .concat(YEAR_BLUNT));
-  addPara(CH6_MORE);
+    lsub(CH_Q.say);
+    lpara([DIALOG_INTRO], 'soft');
+    ladd(linesBox(ex.lines), ex.lines.join('\n'));
 
-  addPara(['주의할 것은 딱 두 가지입니다.',
-    '1. ' + LOVE_CAUTION[sip],
-    '2. 서운한 것을 말하지 않고 쌓아 두면, 어느 날 조용히 마음이 닫힙니다.',
-    '이 둘만 조심하시면 됩니다.'], 'caution');
-  addPara(fillN(ex.tip, n));
+    lsub(CH_Q.with);
+    ladd(prosCons(one(PROS_TITLE, n), one(CONS_TITLE, n), fillN(ex.pros, n), fillN(ex.cons, n)),
+      '[' + one(PROS_TITLE, n) + ']\n' + fillN(ex.pros, n).map(x => '+ ' + x).join('\n')
+      + '\n[' + one(CONS_TITLE, n) + ']\n' + fillN(ex.cons, n).map(x => '− ' + x).join('\n'));
+
+    lsub(CH_Q.marry);
+    const mYears = marriageYears(c, 2027, 2036);
+    const spouseName = c.input.gender === 'f' ? '관성' : '재성';
+    lpara(['결혼과 인연은 ' + spouseName + '이 들어오는 해에 움직입니다.',
+      (mYears.length ? '시기는 ' + yearSpan(mYears.slice(0, 3)) + '입니다.' : '앞으로 몇 해는 스스로를 세우는 쪽이 먼저입니다.')]
+      .concat(YEAR_BLUNT));
+    lpara(CH6_MORE);
+    lpara(['주의할 것은 딱 두 가지입니다.',
+      '1. ' + LOVE_CAUTION[sip],
+      '2. 서운한 것을 말하지 않고 쌓아 두면, 어느 날 조용히 마음이 닫힙니다.',
+      '이 둘만 조심하시면 됩니다.'], 'caution');
+    lpara(fillN(ex.tip, n));
+
+    const pw = paywallSection(lk.map(x => x.h).join(''), lk.map(x => x.t).filter(x => x && x.trim()).join('\n\n'));
+    add(pw.html, pw.text);
+  }
   addPara(LOVE_END, 'soft');
 
   /* ---------- 추가 질문 ---------- */
@@ -2690,50 +2852,66 @@ function buildLoveReport(c, name) {
   addChap('연애', '타고난 연애 스타일', CH_Q.style);
   addPara(['이 편은 연애와 결혼만 봅니다. 사주 용어는 필요한 만큼만 꺼내겠습니다.']);
   addPara(ex.surface);
-  addPara(fillN(stem.love.style, n));
   addPara([star(ex.difficulty)]);
-  addPara([RESOLVE_LEAD].concat(openR.lead, openR.body), 'soft');
-  add(proverbBox(openR.close), openR.close);
+  addPara(['여기까지가 겉으로 보이는 모습입니다.', '속마음과 배우자상, 실제 대사, 결혼이 열리는 시기는 아래에서 이어집니다.'], 'soft');
 
-  addChap('Q&amp;A', '자주 묻는 여섯 가지', CH_Q.qa);
-  const whyL = fillN(stem.love.why, n);
-  addPara(['Q. 제 연애가 왜 이렇게 어려울까요?', 'A. ' + whyL[0]].concat(whyL.slice(1)));
+  {
+    /* 잠금 구간 — 990원 결제 뒤에 열립니다 */
+    const lk = [];
+    const ladd = (h, t) => { if (h !== undefined) lk.push({ h, t }); };
+    const lpara = (lines, cls) => ladd(para(lines, cls), lines.join('\n'));
+    const lsub = q => ladd(qhead(q), '\nQ. ' + q);
+    const lchap = (label, title, question) => ladd(
+      '<h2 class="chap"><span>' + label + '</span>' + title + '</h2>' + qhead(question),
+      '\n[' + label + ' · ' + title + ']\nQ. ' + question);
 
-  addSub(CH_Q.pull);
-  const pullL = fillN(ex.pull, n);
-  addPara(['Q. 저와 맞는 사람은 어떤 사람인가요?', 'A. ' + pullL[0]].concat(pullL.slice(1), fillN(stem.love.spouse, n)));
+    lchap('Q&amp;A', '자주 묻는 여섯 가지', CH_Q.qa);
+    const whyL = fillN(stem.love.why, n);
+    lpara(['Q. 제 연애가 왜 이렇게 어려울까요?', 'A. ' + whyL[0]].concat(whyL.slice(1)));
+    lpara(fillN(stem.love.style, n));
+    lpara([RESOLVE_LEAD].concat(openR.lead, openR.body), 'soft');
+    ladd(proverbBox(openR.close), openR.close);
 
-  addSub(CH_Q.say);
-  addPara(['Q. 저는 연애할 때 어떤 말을 하나요?', 'A. ' + DIALOG_INTRO.replace(/\{\{n\}\}/g, n)]);
-  add(linesBox(ex.lines), ex.lines.join('\n'));
+    lsub(CH_Q.pull);
+    const pullL = fillN(ex.pull, n);
+    lpara(['Q. 저와 맞는 사람은 어떤 사람인가요?', 'A. ' + pullL[0]].concat(pullL.slice(1), fillN(stem.love.spouse, n)));
 
-  addSub(CH_Q.with);
-  add(prosCons(one(PROS_TITLE, n), one(CONS_TITLE, n), fillN(ex.pros, n), fillN(ex.cons, n)),
-    '[' + one(PROS_TITLE, n) + ']\n' + fillN(ex.pros, n).map(x => '+ ' + x).join('\n')
-    + '\n[' + one(CONS_TITLE, n) + ']\n' + fillN(ex.cons, n).map(x => '− ' + x).join('\n'));
+    lsub(CH_Q.say);
+    lpara(['Q. 저는 연애할 때 어떤 말을 하나요?', 'A. ' + DIALOG_INTRO.replace(/\{\{n\}\}/g, n)]);
+    ladd(linesBox(ex.lines), ex.lines.join('\n'));
 
-  addSub(CH_Q.marry);
-  const mYears = marriageYears(c, 2027, 2036);
-  addPara(['Q. 결혼은 언제쯤 할 수 있을까요?',
-    'A. ' + (mYears.length
-      ? '인연의 문은 ' + yearSpan(mYears.slice(0, 3)) + '에 열릴 가능성이 큽니다.'
-      : '앞으로 몇 해는 스스로를 세우는 쪽이 먼저입니다.')]
-    .concat(YEAR_BLUNT)
-    .concat(['정확한 시기는 상대의 사주까지 함께 봐야 알 수 있습니다.']));
-  addPara(MARRIAGE_OHANG);
-  addPara(['그래서 배우자를 볼 때는 조건표보다,', '같은 공간에서 편한지를 먼저 보시면 좋겠습니다.']);
+    lsub(CH_Q.with);
+    ladd(prosCons(one(PROS_TITLE, n), one(CONS_TITLE, n), fillN(ex.pros, n), fillN(ex.cons, n)),
+      '[' + one(PROS_TITLE, n) + ']\n' + fillN(ex.pros, n).map(x => '+ ' + x).join('\n')
+      + '\n[' + one(CONS_TITLE, n) + ']\n' + fillN(ex.cons, n).map(x => '− ' + x).join('\n'));
 
-  addPara(['Q. 지금 마음에 있는 사람과 잘 될 수 있을까요?',
-    'A. 제가 이 자리에서 단정할 수는 없습니다.',
-    '다만 ' + n + '의 흐름만 보면, 마음을 먼저 꺼내는 쪽이 유리한 때입니다.']);
+    lsub(CH_Q.marry);
+    const mYears = marriageYears(c, 2027, 2036);
+    lpara(['Q. 결혼은 언제쯤 할 수 있을까요?',
+      'A. ' + (mYears.length
+        ? '인연의 문은 ' + yearSpan(mYears.slice(0, 3)) + '에 열릴 가능성이 큽니다.'
+        : '앞으로 몇 해는 스스로를 세우는 쪽이 먼저입니다.')]
+      .concat(YEAR_BLUNT)
+      .concat(['정확한 시기는 상대의 사주까지 함께 봐야 알 수 있습니다.']));
+    lpara(MARRIAGE_OHANG);
+    lpara(['그래서 배우자를 볼 때는 조건표보다,', '같은 공간에서 편한지를 먼저 보시면 좋겠습니다.']);
 
-  addPara(CH6_MORE);
+    lpara(['Q. 지금 마음에 있는 사람과 잘 될 수 있을까요?',
+      'A. 제가 이 자리에서 단정할 수는 없습니다.',
+      '다만 ' + n + '의 흐름만 보면, 마음을 먼저 꺼내는 쪽이 유리한 때입니다.']);
 
-  addPara(['주의할 것은 딱 두 가지입니다.',
-    '1. 서운한 것을 말하지 않고 쌓아 두면, 어느 날 조용히 마음이 닫힙니다.',
-    '2. ' + LOVE_CAUTION[sip],
-    '이 둘만 조심하시면 됩니다.'], 'caution');
-  addPara(fillN(ex.tip, n));
+    lpara(CH6_MORE);
+
+    lpara(['주의할 것은 딱 두 가지입니다.',
+      '1. 서운한 것을 말하지 않고 쌓아 두면, 어느 날 조용히 마음이 닫힙니다.',
+      '2. ' + LOVE_CAUTION[sip],
+      '이 둘만 조심하시면 됩니다.'], 'caution');
+    lpara(fillN(ex.tip, n));
+
+    const pw = paywallSection(lk.map(x => x.h).join(''), lk.map(x => x.t).filter(x => x && x.trim()).join('\n\n'));
+    add(pw.html, pw.text);
+  }
+
   addPara(LOVE_END, 'soft');
 
   add(adSlot('love'));
@@ -3446,7 +3624,7 @@ function formHTML(opts) {
   </div>
   <div class="err" id="err"></div>
   <button class="btn" type="submit" style="width:100%">${o.submitLabel || '사주 세우기'}</button>
-  <p class="hint" style="text-align:center">무료입니다. 결제 없이 전체 풀이가 열립니다.</p>
+  <p class="hint" style="text-align:center">기본 풀이는 무료입니다. 연애 · 결혼 상세 풀이는 990원입니다.</p>
 </form>`;
 }
 
@@ -4218,6 +4396,37 @@ function doStore() {
   render();
 }
 
+/* ---------- 연애·결혼 유료 잠금 (990원) ---------- */
+function onPurchaseLoveReport() {
+  const url = (PAYWALL_CONFIG.paymentUrl || '').trim();
+  if (url) { try { window.location.href = url; } catch (e) { toast('결제 페이지를 열지 못했습니다'); } return; }
+  showPaywallModal();
+}
+
+function showPaywallModal() {
+  closePaywallModal();
+  const cfg = PAYWALL_CONFIG;
+  const box = document.createElement('div');
+  box.className = 'pwoverlay no-print';
+  box.id = 'pwoverlay';
+  box.innerHTML = '<div class="pwbox" role="dialog" aria-modal="true" aria-label="결제 안내">'
+    + '<div class="pwkick">靑龍 프리미엄 · 緣</div>'
+    + '<h3>결제 연동을 준비하고 있습니다</h3>'
+    + '<p>「' + cfg.title + '」 ' + cfg.priceText + ' 결제 페이지를 곧 연결합니다.</p>'
+    + '<p class="muted">지금은 작성자 미뷸보기로 전체 풀이를 그대로 확인하실 수 있습니다.</p>'
+    + '<div class="prow">'
+    + '<button type="button" class="btn ghost sm" data-act="close-paywall">닫기</button>'
+    + '<button type="button" class="btn sm" data-act="toggle-love-lock">작성자 미뷸보기로 열기</button>'
+    + '</div></div>';
+  document.body.appendChild(box);
+  box.addEventListener('click', e => { if (e.target === box) closePaywallModal(); });
+}
+
+function closePaywallModal() {
+  const box = document.getElementById('pwoverlay');
+  if (box) box.remove();
+}
+
 /* ---------- 이벤트 ---------- */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
@@ -4230,6 +4439,16 @@ document.addEventListener('click', e => {
   else if (act === 'save-txt') doSaveTxt();
   else if (act === 'print') window.print();
   else if (act === 'store') doStore();
+  else if (act === 'buy-love') onPurchaseLoveReport();
+  else if (act === 'close-paywall') closePaywallModal();
+  else if (act === 'toggle-love-lock') {
+    closePaywallModal();
+    setLoveUnlocked(!loveUnlocked());
+    render();
+    const t = el('love-paywall');
+    if (t && t.scrollIntoView) t.scrollIntoView({ block: 'center' });
+    toast(loveUnlocked() ? '작성자 미뷸보기 — 전체 풀이를 열었습니다' : '연애·결혼 본문을 다시 잠갔습니다');
+  }
   else if (act === 'back') { S.chart = null; render(); }
   else if (act === 'switch-mode') { S.mode = S.mode === 'love' ? 'full' : 'love'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (act === 'switch-love') { S.mode = 'love'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -4266,6 +4485,7 @@ function bindChecks() {
   });
 }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePaywallModal();
   if (e.key === 'Enter' && e.target && e.target.id === 'q') {
     S.q = e.target.value; render();
     const qq = el('q'); if (qq) { qq.value = S.q; qq.focus(); }
