@@ -14,11 +14,11 @@
   ==========================================================================
   청랑(靑龍) · 애드센스 자리
   1) 애드센스 승인 뒤, </head> 앞에 광고 스크립트 한 줄을 붙입니다.
-       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX"></script>
+       애드센스 화면에서 받은 광고 스크립트 한 줄 (adsbygoogle.js, ca-pub-... 본인 ID)
      (미니앱 안에서는 외부 스크립트가 막혀 광고가 뜨지 않습니다.
       GitHub Pages·Vercel 등에 올렸을 때만 실제로 표시됩니다.)
   2) 광고 자리는 세 곳입니다. data-slot="top" / "mid" / "end"
-     app.js 의 AD_SLOT 안에서 그 자리에 <ins class="adsbygoogle" ...> 를 넣으면 됩니다.
+     views.js 의 adSlot() 안에서 그 자리에 <ins class="adsbygoogle" ...> 를 넣으면 됩니다.
   3) 승인 전에는 '광고 영역' 안내만 보입니다. 복사·인쇄되는 글에는 광고가 들어가지 않습니다.
   ==========================================================================
 -->
@@ -4137,8 +4137,11 @@ function doCopy() {
   const txt = r.copyText;
   const done = () => toast('결과를 복사했습니다');
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
-  } else fallbackCopy(txt, done);
+    navigator.clipboard.writeText(txt).then(done).catch(() => copyPanel(txt));
+    return;
+  }
+  if (fallbackCopy(txt, done)) return;
+  copyPanel(txt);
 }
 function fallbackCopy(txt, done) {
   const ta = document.createElement('textarea');
@@ -4148,8 +4151,32 @@ function fallbackCopy(txt, done) {
   let ok = false;
   try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
   ta.remove();
-  if (ok) done(); else toast('복사가 막혀 있습니다. 길게 눌러 선택해 주십시오');
+  if (ok) { done(); return true; }
+  return false;
 }
+function copyPanel(txt) {
+  let box = el('copyPanel');
+  if (box) box.remove();
+  box = document.createElement('section');
+  box.id = 'copyPanel';
+  box.className = 'card';
+  box.style.margin = '0 0 16px';
+  box.innerHTML = '<div class="kicker">복사</div>'
+    + '<h3>아래 글을 길게 눌러 전체 선택한 뒤 복사하십시오</h3>'
+    + '<p class="hint">이 화면에서는 자동 복사가 막혀 있어, 글을 직접 선택해 복사하셔야 합니다.</p>'
+    + '<textarea readonly rows="10" id="copyArea" style="width:100%;font-family:var(--sans);font-size:13.5px;line-height:1.7;'
+    + 'border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);color:var(--ink);'
+    + 'white-space:pre-wrap;user-select:text;-webkit-user-select:text"></textarea>';
+  const sheet = el('sheet');
+  if (sheet && sheet.parentNode) sheet.parentNode.insertBefore(box, sheet);
+  else view().prepend(box);
+  const area = el('copyArea');
+  area.value = txt;
+  area.focus();
+  area.select();
+  area.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function doSaveTxt() {
   const r = currentReport(); if (!r) return;
   const blob = new Blob([r.copyText], { type: 'text/plain;charset=utf-8' });
