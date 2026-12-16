@@ -388,13 +388,13 @@ input[type=text]:focus,select:focus{outline:2px solid var(--sky); outline-offset
   border-radius:1px; background:var(--jade-d); transform:rotate(45deg);
 }
 .pwbuy{
-  appearance:none; display:block; width:100%; max-width:360px; margin:0 auto;
+  appearance:none; display:block; box-sizing:border-box; width:100%; max-width:360px; margin:0 auto;
   border:1px solid var(--teal); background:var(--teal); color:#fff;
   font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:.01em;
-  padding:13px 16px; border-radius:12px; cursor:pointer;
+  padding:13px 16px; border-radius:12px; cursor:pointer; text-align:center; text-decoration:none;
   box-shadow:0 8px 20px rgba(29,119,116,.18); transition:.15s;
 }
-.pwbuy:hover{background:var(--teal-d); border-color:var(--teal-d)}
+.pwbuy:hover,.pwbuy:focus{background:var(--teal-d); border-color:var(--teal-d); color:#fff; text-decoration:none}
 .pwprev{
   appearance:none; display:block; width:100%; max-width:360px; margin:8px auto 0;
   border:1px dashed var(--jade); background:rgba(255,255,255,.55); color:var(--teal-d);
@@ -2406,6 +2406,11 @@ function pwTeaserLines(text) {
 function lovePaywallHTML(lockedText) {
   const cfg = PAYWALL_CONFIG;
   const teaser = pwTeaserLines(lockedText);
+  const payUrl = (cfg.paymentUrl || '').trim();
+  /* 결제 주소가 들어오면 실제 링크로, 아직이면 안내 모달을 여는 버튼으로 */
+  const buyBtn = payUrl
+    ? '<a class="pwbuy no-print" href="' + esc(payUrl) + '" rel="noopener">' + cfg.priceText + ' 결제하고 전체 보기</a>'
+    : '<button type="button" class="pwbuy no-print" data-act="buy-love">' + cfg.priceText + ' 결제하고 전체 보기</button>';
   return '<div class="paywall" id="love-paywall">'
     + '<div class="pwblur" aria-hidden="true">' + teaser.map(x => '<div>' + esc(x) + '</div>').join('') + '</div>'
     + '<div class="pwcard">'
@@ -2413,7 +2418,7 @@ function lovePaywallHTML(lockedText) {
     + '<h3 class="pwttl">' + cfg.title + '</h3>'
     + '<div class="pwprice"><b>' + cfg.price + '</b><span>원</span><em>한 번 결제로 계속 열람</em></div>'
     + '<ul class="pwlist">' + cfg.includes.map(x => '<li>' + x + '</li>').join('') + '</ul>'
-    + '<button type="button" class="pwbuy no-print" data-act="buy-love">' + cfg.priceText + ' 결제하고 전체 보기</button>'
+    + buyBtn
     + '<button type="button" class="pwprev no-print" data-act="toggle-love-lock">작성자 미리보기 (잠금 해제)</button>'
     + '<p class="pwnote no-print">이 기기에서만 열립니다 · 결제 문의는 청랑에게</p>'
     + '</div></div>';
