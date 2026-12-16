@@ -4019,10 +4019,17 @@ function toast(msg) {
 
 /* ---------- 길찾기 ---------- */
 function route() {
-  const h = (location.hash || '#/').replace(/^#\/?/, '');
-  const k = h.split('?')[0] || 'home';
+  const h = (location.hash || '#/').replace(/^#\/?/, '').split('?')[0];
+  const parts = h.split('/');
+  const k = parts[0] || 'home';
   const known = ['home', 'chart', 'stems', 'sipsin', 'elements', 'daewoon', 'classics', 'study'];
   S.view = known.indexOf(k) >= 0 ? k : 'home';
+  const n = parseInt(parts[1], 10);
+  if (!isNaN(n)) {
+    if (S.view === 'stems') S.stem = Math.max(0, Math.min(9, n));
+    if (S.view === 'sipsin') S.sip = Math.max(0, Math.min(9, n));
+    if (S.view === 'elements') S.stem = Math.max(0, Math.min(4, n));
+  }
   render();
 }
 
@@ -4213,9 +4220,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const act = b.dataset.act;
-  if (act === 'stem') { S.stem = +b.dataset.i; render(); }
-  else if (act === 'sip') { S.sip = +b.dataset.i; render(); }
-  else if (act === 'el') { S.stem = +b.dataset.i; render(); }
+  if (act === 'stem') { S.stem = +b.dataset.i; location.hash = '#/stems/' + S.stem; render(); }
+  else if (act === 'sip') { S.sip = +b.dataset.i; location.hash = '#/sipsin/' + S.sip; render(); }
+  else if (act === 'el') { S.stem = +b.dataset.i; location.hash = '#/elements/' + S.stem; render(); }
   else if (act === 'copy') doCopy();
   else if (act === 'save-txt') doSaveTxt();
   else if (act === 'print') window.print();
